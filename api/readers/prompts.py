@@ -5,7 +5,7 @@ VERSION is recorded on every record, and keys the extraction cache
 """
 
 # Bump on any change to PROMPT or SCHEMA below.
-VERSION = "2026-08-19.3"
+VERSION = "2026-11-05.1"
 
 # PRD §3.3 control 1: a specimen is applicant-supplied and may carry text aimed
 # at the reader, so the prompt transcribes and never interprets.
@@ -34,7 +34,12 @@ Never guess at a value you cannot actually read.
 - For the government warning, report the statement exactly as printed, \
 character for character. Report separately whether the "GOVERNMENT WARNING" \
 header is upper case or title case, and whether the header is set in bold. The \
-body may include or omit the header itself.
+body may include or omit the header itself. Preserve every printed list marker \
+(including a leading "(1)"), parenthesis, and punctuation mark in the body. \
+Do not treat numbering as part of the header or remove it as formatting. \
+Before returning, compare the transcription with the image from the first \
+character after the header to the final punctuation. Never add a marker or \
+word that is not actually printed.
 - Classify the capture quality using only the listed vocabulary.
 - Set `notALabel` true only when the image is very clearly not an alcohol \
 beverage label at all - a photograph of an unrelated subject, a screenshot, a \

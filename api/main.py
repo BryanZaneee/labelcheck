@@ -8,7 +8,6 @@ from typing import Any
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 
@@ -18,7 +17,7 @@ from config import settings
 from readers import get_reader
 from readers.prompts import VERSION as PROMPT_VERSION
 from readers.vision import calls_today
-from routers import batches, jobs, records, specimens, store
+from routers import batches, images, jobs, records, specimens, store
 
 # Mutating routes need ACCESS_TOKEN, admin routes ADMIN_TOKEN. Matched by
 # (method, path-prefix) since path params vary.
@@ -158,10 +157,8 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # Caddy serves these directly in production (PRD §9); locally the API stands in.
-    images = db.data_dir() / "images"
-    images.mkdir(parents=True, exist_ok=True)
-    app.mount("/api/images", StaticFiles(directory=images), name="images")
+    (db.data_dir() / "images").mkdir(parents=True, exist_ok=True)
+    app.include_router(images.router, prefix="/api")
 
     app.include_router(records.router, prefix="/api")
     app.include_router(batches.router, prefix="/api")

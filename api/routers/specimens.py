@@ -21,7 +21,7 @@ router = APIRouter(tags=["specimens"], prefix="/specimens")
 
 # The named samples the picker leads with (PRD §7), in the UI's own copy.
 SAMPLE_COPY: dict[str, tuple[str, str]] = {
-    "old-tom-pass.jpg": ("Clean match", "Every field agrees"),
+    "old-tom-pass.jpg": ("Clear label", "Legible sample; extraction and formatting may still need review"),
     "stones-throw-caps.jpg": ("Casing difference", "Brand set in full caps"),
     "harbor-mist-nowarning.jpg": ("Missing warning", "No warning statement"),
     "cedar-ridge-titlecase.jpg": ("Title-case warning", "Header not in all caps"),

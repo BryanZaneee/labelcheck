@@ -738,7 +738,7 @@ def test_specimen_catalogue_lists_the_named_samples() -> None:
     named = [s for s in body if s["title"]]
     assert len(named) == 12, "the named samples lead the catalogue"
     assert named[0]["filename"] == "old-tom-pass.jpg"
-    assert named[0]["title"] == "Clean match"
+    assert named[0]["title"] == "Clear label"
 
 
 def test_specimen_prefill_returns_the_application_as_filed() -> None:

@@ -27,9 +27,9 @@ cp .env.example .env         # then set READER_PROVIDER=fake and any non-empty t
 (cd web && npm ci --legacy-peer-deps && npm run dev)
 ```
 
-`.env` lives at the repo root and both sides read the one copy. The seed step creates the SQLite
-store under `data/` (gitignored). Ships with 25 sample labels (fictional brands) so every screen
-has data. For the real vision reader set `READER_PROVIDER=openai` and `OPENAI_API_KEY`.
+Both the API and web app read the root `.env`. Seeding creates a SQLite database
+under the gitignored `data/` directory with 25 fictional sample labels. Missing
+uploads fall back to bundled fixture images, so those images do not require reseeding. For the real vision reader set `READER_PROVIDER=openai` and `OPENAI_API_KEY`.
 
 ### Tests
 
@@ -47,7 +47,7 @@ cases are the live-reader prompt-injection tests; they need `LIVE_READER` set an
 
 ## Configuration
 
-`.env.example` is commented in full. These are the ones that matter to run it:
+The main settings are listed below; see `.env.example` for the full configuration.
 
 | Variable | Purpose |
 | --- | --- |
@@ -68,7 +68,7 @@ the app then asks a reviewer for the admin token and keeps it for that tab only.
 Caddy and systemd on a single host, no Docker. `deploy/deploy.sh` pulls, rebuilds both sides,
 restarts the unit and rolls back if the health endpoint does not come up within 20 seconds.
 `deploy/backup.sh` runs nightly on a systemd timer and refuses to write an unencrypted copy.
-Migrations apply at boot, so there is no separate step to forget.
+Migrations run at startup.
 
 ## Architecture and limits
 
